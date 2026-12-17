@@ -407,6 +407,10 @@ const feedbackBanner = document.getElementById("feedbackBanner");
 const successModal = document.getElementById("successModal");
 const btnRepeatLevel = document.getElementById("btnRepeatLevel");
 const btnNextLevel = document.getElementById("btnNextLevel");
+const guideModal = document.getElementById("guideModal");
+const btnOpenGuide = document.getElementById("btnOpenGuide");
+const btnCloseGuide = document.getElementById("btnCloseGuide");
+const btnCloseGuideTop = document.getElementById("btnCloseGuideTop");
 
 // Web Audio API untuk nada lembut
 let audioCtx = null;
@@ -587,6 +591,36 @@ btnNextLevel.addEventListener("click", () => {
   } else {
     viewGame.classList.remove("active");
     viewMenu.classList.add("active");
+  }
+});
+
+// Event Listeners Modal Panduan Penggunaan
+function openGuideModal() {
+  unlockAndroidAudio();
+  if (guideModal) {
+    guideModal.classList.add("active");
+    guideModal.setAttribute("aria-hidden", "false");
+  }
+}
+
+function closeGuideModal() {
+  if (guideModal) {
+    guideModal.classList.remove("active");
+    guideModal.setAttribute("aria-hidden", "true");
+  }
+}
+
+if (btnOpenGuide) btnOpenGuide.addEventListener("click", openGuideModal);
+if (btnCloseGuide) btnCloseGuide.addEventListener("click", closeGuideModal);
+if (btnCloseGuideTop) btnCloseGuideTop.addEventListener("click", closeGuideModal);
+if (guideModal) {
+  guideModal.addEventListener("click", (e) => {
+    if (e.target === guideModal) closeGuideModal();
+  });
+}
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && guideModal && guideModal.classList.contains("active")) {
+    closeGuideModal();
   }
 });
 

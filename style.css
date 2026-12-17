@@ -135,6 +135,29 @@ body {
   color: var(--text-muted);
 }
 
+.guide-btn {
+  margin-top: 14px;
+  background-color: #EEF2FF;
+  color: #4338CA;
+  border: 2.5px solid #818CF8;
+  padding: 12px 20px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border-radius: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  transition: all 0.2s ease;
+}
+
+.guide-btn:hover, .guide-btn:active {
+  background-color: #E0E7FF;
+  transform: scale(0.98);
+}
+
 /* Grid Level 1 - 15 (Dibuat BESAR & Nyaman di HP) */
 .level-grid {
   display: grid;
@@ -594,6 +617,91 @@ body {
   background-color: #F1F5F9;
   color: #334155;
   border: 2.5px solid #CBD5E1;
+}
+
+/* Modal Panduan Penggunaan */
+.guide-modal-card {
+  max-width: 680px;
+  max-height: 88vh;
+  max-height: 88dvh;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #E2E8F0;
+  margin-bottom: 14px;
+}
+
+.guide-header h2 {
+  font-size: 1.45rem;
+  color: #4338CA;
+  margin-bottom: 0;
+}
+
+.guide-close-x {
+  background-color: #F1F5F9;
+  color: #334155;
+  border: 2px solid #CBD5E1;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-body {
+  overflow-y: auto;
+  padding-right: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.guide-section {
+  background-color: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.guide-section h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.guide-section p,
+.guide-section li {
+  font-size: 0.98rem;
+  color: #334155;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.guide-section ul,
+.guide-section ol {
+  padding-left: 20px;
+}
+
+.guide-section li:last-child,
+.guide-section p:last-child {
+  margin-bottom: 0;
 }
 
 /* ================= KHUSUS LAYAR HP ANDROID (MOBILE) ================= */

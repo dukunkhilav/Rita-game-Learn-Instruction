@@ -18,14 +18,17 @@
       <button id="btnVoiceToggle" class="nav-btn" title="Nyalakan / Matikan Suara">🔊 Suara</button>
     </header>
 
-    <!-- Halaman 1: Menu Utama / Pemilihan 10 Level -->
+    <!-- Halaman 1: Menu Utama / Pemilihan 15 Level -->
     <main id="viewMenu" class="view-section active">
       <div class="menu-banner">
         <h2>Pilih Tingkat Permainan</h2>
         <p class="subtitle">Sentuh kotak tingkat di bawah untuk mulai bermain:</p>
+        <button id="btnOpenGuide" class="guide-btn" type="button">
+          📖 Panduan Penggunaan &amp; Tujuan Aplikasi
+        </button>
       </div>
       
-      <!-- Grid 10 Level Cards -->
+      <!-- Grid 15 Level Cards -->
       <div id="levelGrid" class="level-grid">
         <!-- Disuntikkan secara dinamis via JavaScript -->
       </div>
@@ -56,6 +59,87 @@
       <!-- Banner Umpan Balik Positif -->
       <div id="feedbackBanner" class="feedback-banner"></div>
     </main>
+
+    <!-- Dialog / Modal Panduan Penggunaan & Tujuan Aplikasi (Untuk Pendamping/Guru/Orang Tua) -->
+    <div id="guideModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-card guide-modal-card">
+        <div class="guide-header">
+          <h2>📖 Panduan Penggunaan</h2>
+          <button id="btnCloseGuideTop" class="guide-close-x" type="button" aria-label="Tutup panduan">✕</button>
+        </div>
+
+        <div class="guide-body">
+          <section class="guide-section">
+            <h3>🎯 Tujuan Aplikasi</h3>
+            <p>
+              <strong>Ayo Ikuti Instruksi</strong> adalah aplikasi permainan edukatif yang dirancang khusus untuk membantu
+              <strong>anak tunagrahita (anak berkebutuhan khusus dengan hambatan intelektual)</strong> dalam melatih
+              kemampuan <em>memahami, mengingat, dan mengikuti instruksi</em> secara bertahap.
+            </p>
+            <ul>
+              <li>Membiasakan anak merespons perintah sederhana hingga instruksi bertingkat (<em>nested task</em> &amp; multi-kalimat).</li>
+              <li>Melatih fokus visual, ketelitian mendengar, serta kemampuan memilah dan merapikan benda sehari-hari.</li>
+              <li>Membangun rasa percaya diri melalui pendekatan positif tanpa hukuman atau suara keras yang mengejutkan.</li>
+            </ul>
+          </section>
+
+          <section class="guide-section">
+            <h3>🕹️ Cara Bermain &amp; Fungsi Tombol</h3>
+            <ul>
+              <li><strong>🏠 Menu:</strong> Kembali ke halaman pemilihan tingkat (Level 1–15).</li>
+              <li><strong>🔊 Suara:</strong> Menyalakan atau mematikan suara instruksi dan efek nada.</li>
+              <li><strong>🔊 Dengarkan Lagi:</strong> Mengulang suara instruksi pada soal yang sedang aktif jika anak belum menangkap perintahnya.</li>
+              <li><strong>Sentuh atau Tarik (Tap &amp; Drag):</strong> Untuk misi memasukkan/memindahkan benda (seperti Level 4, 6, 8–15), anak bisa <strong>menarik benda dengan jari/mouse</strong> ke wadah tujuan, atau <strong>cukup menyentuh langsung bendanya</strong> jika kesulitan menggeser.</li>
+              <li><strong>Daftar Langkah (Level 11–15):</strong> Menampilkan urutan langkah dengan tanda 👉 (sedang dikerjakan) dan ✅ (sudah selesai).</li>
+            </ul>
+          </section>
+
+          <section class="guide-section">
+            <h3>📈 15 Tingkat Kesulitan Berjenjang</h3>
+            <ol>
+              <li><strong>Tingkat 1 (Sentuh Objek):</strong> 1 instruksi tunggal langsung (contoh: sentuh apel).</li>
+              <li><strong>Tingkat 2 (Pilih dari 2 Benda):</strong> Memilih 1 benda yang diminta di antara 2 pilihan.</li>
+              <li><strong>Tingkat 3 (Pilih dari 3 Benda):</strong> Melatih fokus memilih dari 3 benda berbeda.</li>
+              <li><strong>Tingkat 4 (Tarik ke Keranjang):</strong> Memindahkan 1 benda ke keranjang dengan drag &amp; drop.</li>
+              <li><strong>Tingkat 5 (Pilih Berdasarkan Warna):</strong> Memahami instruksi atribut warna (kuning, merah).</li>
+              <li><strong>Tingkat 6 (Pilah 2 Wadah):</strong> Mengelompokkan benda ke Keranjang Buah atau Kotak Mainan.</li>
+              <li><strong>Tingkat 7 (Instruksi Urutan 2 Aksi):</strong> Menyentuh 2 benda secara berurutan (topi lalu sepatu).</li>
+              <li><strong>Tingkat 8 (Urutan Tarik 2 Benda):</strong> Memasukkan 2 benda berbeda bergantian ke keranjang.</li>
+              <li><strong>Tingkat 9 (Tugas Bertingkat: Piring &amp; Buah):</strong> Menaruh piring di meja, lalu meletakkan mangga di atas piring.</li>
+              <li><strong>Tingkat 10 (Tugas Mandiri: Siap Sekolah):</strong> Menaruh tas di meja, lalu memasukkan buku ke dalam tas.</li>
+              <li><strong>Tingkat 11 (Rangkaian 3 Aksi):</strong> Memahami cerita 3 perintah berurutan (sepatu, baju, botol air).</li>
+              <li><strong>Tingkat 12 (Pilah 2 Benda ke Wadah Berbeda):</strong> Mengarahkan mobil ke kotak mainan dan apel ke keranjang buah.</li>
+              <li><strong>Tingkat 13 (Instruksi Syarat &amp; Pengecualian):</strong> Memilih benda sesuai kondisi cuaca dan menghindari benda yang dilarang.</li>
+              <li><strong>Tingkat 14 (Sarapan Pagi Bertingkat):</strong> Menyiapkan piring ke meja, menaruh roti di piring, lalu meletakkan susu.</li>
+              <li><strong>Tingkat 15 (Merapikan Kamar Lengkap):</strong> Tugas multi-kalimat memilah baju ke lemari, buku ke meja belajar, dan sampah ke tempat sampah.</li>
+            </ol>
+          </section>
+
+          <section class="guide-section">
+            <h3>👨‍👩‍👧 Panduan untuk Orang Tua &amp; Guru Pendamping</h3>
+            <ul>
+              <li><strong>Mulai dari Tingkat 1:</strong> Biarkan anak beradaptasi dengan ritme suara dan cara menyentuh layar sebelum naik ke tingkat berikutnya.</li>
+              <li><strong>Jangan Terburu-buru:</strong> Saat instruksi dibacakan, tombol benda dikunci sejenak agar anak mendengar perintah sampai selesai sebelum memilih.</li>
+              <li><strong>Dampingi Secara Lisan:</strong> Jika anak ragu di Level 11–15, tekan tombol <strong>🔊 Dengarkan Lagi</strong> dan bantu anak menunjuk daftar langkah (👉).</li>
+              <li><strong>Apresiasi Anak:</strong> Aplikasi tidak memakai bunyi salah yang keras; berikan pujian tambahan setiap kali anak menyelesaikan satu tingkat.</li>
+            </ul>
+          </section>
+
+          <section class="guide-section">
+            <h3>📱 Jika Suara Tidak Keluar di HP / Tablet Android</h3>
+            <ul>
+              <li>Pastikan volume <strong>Media</strong> di perangkat Android aktif dan tidak dalam mode senyap.</li>
+              <li>Suara pada Android aktif secara otomatis setelah sentuhan pertama di layar (misalnya saat menyentuh kartu level).</li>
+              <li>Periksa pengaturan Android: <em>Setelan ➔ Aksesibilitas / Bahasa &amp; Masukan ➔ Keluaran Teks-ke-Ucapan (Text-to-Speech)</em> menggunakan <strong>Layanan Ucapan oleh Google</strong> dengan bahasa Indonesia tersedia.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnCloseGuide" class="action-btn primary" type="button">Mengerti &amp; Tutup</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Dialog / Modal Selamat Selesai Level -->
     <div id="successModal" class="modal-overlay">
